@@ -149,7 +149,13 @@ function render(){
   video.pause(); video.controls=false; video.hidden=!work.video; video.removeAttribute('poster');
   stage.dataset.video=Boolean(work.video);
   byId('media-fallback').hidden=true;
-  if(work.video){video.src=work.video+'#t=0.1'; if(work.poster)video.poster=work.poster;}
+  if(work.video){
+    const stem=work.video.split('/').pop().replace(/\.(mp4|mov)$/i,'');
+    const compatible='web-media/'+stem+'.mp4';
+    const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1);
+    video.src=mobile?compatible:work.video;
+    video.poster='web-media/'+stem+'.jpg';
+  }
   else {video.removeAttribute('src'); video.load();}
   still.hidden = !work.image;
   if(work.image){still.src=work.image;still.alt=work.title || category.title;}
