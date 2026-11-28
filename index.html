@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI Портфолио — AI видео и монтаж</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f6ff;--muted:#bdb9d2;--edge:#2e293d;--violet:#e2a4ff;--art:url("art-1.png");font-family:Inter,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#09090e;color:var(--ink)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid #edbeff;outline-offset:4px}[hidden]{display:none!important}
+.scene{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;padding:0 3.85% 42px}
+header{display:flex;align-items:center;gap:4vw;padding:18px 1.6% 0;position:relative}header nav{display:flex;align-items:center;gap:2.2vw}.logo,.headline em{color:#c579fc;text-shadow:0 0 26px #a146e677;font-style:normal}.logo{font-size:clamp(26px,2.45vw,42px);font-weight:900;letter-spacing:-.08em}nav a{padding:12px 23px;border:1px solid transparent;border-radius:999px}nav a:hover,nav a[aria-current]{border-color:#845ba5;box-shadow:inset 0 0 16px #9c54df33}
+.hero{padding:clamp(32px,3.2vw,56px) 1.6% clamp(24px,2.45vw,42px);position:relative}.hero h1{margin:10px 0 12px;font-size:clamp(38px,4.5vw,80px);font-weight:850;line-height:1;letter-spacing:.015em}.slashes{color:var(--violet);font-size:13px;letter-spacing:.12em}.tagline{margin:0;font-size:clamp(14px,1.5vw,26px);letter-spacing:.43em;color:var(--muted)}.specialties{margin-top:28px;padding-top:20px;width:max-content;max-width:100%;position:relative;display:flex;flex-wrap:wrap;gap:8px clamp(10px,1.9vw,35px);font-size:clamp(13px,1.18vw,20px)}.specialties:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#f1a9ff 0 15%,#74518c 18%,#2b2739 26%);box-shadow:0 0 12px #b855ec55}.specialties b{color:#ce95ed}
+.portfolio{display:grid;grid-template-columns:minmax(225px,21%) minmax(0,1fr);gap:clamp(16px,1.65vw,28px);align-items:start}.categories{display:grid;gap:9px;padding-top:12px}.category{display:flex;align-items:center;gap:clamp(10px,1.65vw,28px);text-align:left;padding:0 clamp(11px,1.8vw,30px);height:clamp(42px,3.35vw,56px);border:1px solid var(--edge);border-radius:22px;background:linear-gradient(135deg,#171421b8,#0d0d14);white-space:nowrap;font-size:clamp(12px,1.05vw,18px)}.category svg{width:clamp(22px,2vw,34px);flex:none;stroke:#c9c1e5;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.category:hover,.category[aria-pressed=true]{border-color:#dfa2ff}.category[aria-pressed=true]{box-shadow:0 0 15px #a44fea88,inset 0 0 17px #a44fea90}.category[aria-pressed=true] svg{stroke:white}
+.card{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:14px;padding:clamp(12px,1.1vw,19px);border-radius:28px;border:1px solid var(--edge);background:linear-gradient(140deg,#101019ee,#09090eea 58%,#0d0c16e6);align-items:center}.details{padding:8px clamp(8px,1.35vw,23px);min-width:0}.counter,.description,.model-label{color:var(--muted)}.counter{font-variant-numeric:tabular-nums;font-size:clamp(13px,1.1vw,19px)}h2{margin:clamp(12px,1.35vw,23px) 0 12px;font-size:clamp(21px,2.04vw,35px);line-height:1.1;text-wrap:balance}.description{margin:0;line-height:1.55;font-size:clamp(14px,1.07vw,18px)}.model-label{margin:clamp(13px,2.4vw,40px) 0 10px;font-size:14px}.models{display:flex;flex-wrap:wrap;gap:7px}.models span{border:1px solid #594367;border-radius:999px;padding:7px 12px;font-size:clamp(11px,.89vw,15px);background:#0a090e}
+.media{position:relative;min-width:0}.stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2.19;border-radius:23px;background:#1a1426;display:grid;place-items:center}.stage.portrait{aspect-ratio:2.19;background:#100d18}.poster{position:absolute;inset:0;background-image:var(--art);z-index:-1;background-repeat:no-repeat;background-size:231.77% 286.02%;background-position:92.63% 65.85%}.poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#08051065,transparent 60%)}.stage.portrait .poster{width:37%;inset:0 auto; background-size:auto 286%;background-position:65% 65.85%;border-radius:14px}.stage[data-frame="1"] .poster{filter:hue-rotate(16deg) brightness(.85)}.stage[data-frame="2"] .poster{filter:hue-rotate(-23deg) saturate(.7)}.stage[data-motion="true"] .poster{animation:motion 8s ease-in-out infinite alternate}@keyframes motion{to{transform:scale(1.17) translateX(-1%)}}@media(prefers-reduced-motion:reduce){.stage[data-motion="true"] .poster{animation:none}}
+.round{display:grid;place-items:center;border:1px solid #c59be7;background:#100e1ae8;box-shadow:0 0 13px #ab65d85e;border-radius:50%}.round:hover{background:#422554}.play{width:clamp(52px,5.45vw,92px);aspect-ratio:1;font-size:clamp(22px,2vw,34px)}.skip{position:absolute;top:50%;transform:translateY(-50%);width:clamp(36px,3.4vw,57px);aspect-ratio:1;font-size:clamp(19px,1.7vw,28px);line-height:1;z-index:2}.prev{left:-13px}.next{right:-13px}.sample{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);max-width:85%;padding:4px 8px;border-radius:9px;background:#0c0917ba;color:#eee5f7;font-size:11px;text-align:center;pointer-events:none}.stage video,.stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;background:#100d18}.dots{display:flex;justify-content:center;align-items:center;gap:1px;padding-top:9px}.dot{width:31px;height:31px;background:none;border:0;border-radius:50%;display:grid;place-items:center}.dot:after{content:"";width:13px;height:13px;border-radius:50%;background:#474258}.dot[aria-current]:after{background:var(--violet);box-shadow:0 0 15px #c35aff}
+@media(max-width:970px){.hero h1{font-size:clamp(36px,5.4vw,58px)}.card{grid-template-columns:1fr}.details{padding:4px 5px 9px}.model-label{margin-top:12px}}
+@media(max-width:620px){.scene{padding:0 16px 24px}header{gap:18px;padding:13px 0 0}header nav{gap:5px}nav a{padding:9px 13px;font-size:14px}.hero{padding:37px 0 22px}.hero h1{font-size:clamp(31px,8.4vw,51px)}.tagline{letter-spacing:.24em}.specialties{margin-top:20px;padding-top:12px}.portfolio{display:block}.categories{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 0 14px;gap:7px}.category{padding:6px 9px;gap:7px;white-space:normal;font-size:12px;min-height:45px;height:auto;border-radius:14px}.category svg{width:20px}.card{border-radius:19px;padding:12px}.stage{border-radius:12px;aspect-ratio:16/9}.stage.portrait{aspect-ratio:4/3}.next{right:-8px}.prev{left:-8px}}
+
+
+.hero-art{position:absolute;z-index:-1;pointer-events:none;top:0;right:0;width:58%;aspect-ratio:970/383;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,#000 88%,transparent);mask-composite:intersect}
+.hero-art img{position:absolute;display:block;max-width:none;right:0;top:0;width:172.27%;height:auto;clip-path:polygon(49% 0,83.5% 0,83.5% 8%,100% 8%,100% 100%,49% 100%)}
+header,.hero,.portfolio{position:relative}
+@media(max-width:970px){.hero-art{width:70%;mask-image:linear-gradient(to right,transparent,#000 42%),linear-gradient(to bottom,#000 75%,transparent)}}
+@media(max-width:620px){.hero-art{width:100%;top:35px;opacity:.65}}
+
+#portfolio-view{display:flow-root}
+.scene:has(.ground-art):not(:has(#portfolio-view[hidden])){padding-bottom:clamp(54px,4vw,76px)}
+.hero-art{width:51%}
+.hero-art img{width:196.53%}
+.ground-art{position:absolute;z-index:-1;pointer-events:none;bottom:0;left:0;width:100%;height:10.1vw;overflow:hidden;mask-image:linear-gradient(transparent,#000 28%);clip-path:polygon(0 0,28% 0,34% 62%,66% 62%,72% 0,100% 0,100% 100%,0 100%)}
+.ground-art img{display:block;position:absolute;bottom:0;width:100%;height:auto}
+@media(max-width:620px){.hero-art{width:82%}.ground-art{height:16vw}.ground-art img{width:160%;max-width:none;left:-30%}}
+.logo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.1em;flex:none;white-space:nowrap;line-height:1}.brand-name{font-size:.62em;letter-spacing:-.025em;color:#eddbff}
+@media(max-width:360px){header{gap:10px}nav a{padding-inline:9px}}
+.stage:has(video:not([hidden])){background:radial-gradient(ellipse at center,#332447,#100d18 72%)}.stage video{background:transparent}.stage video:not([controls]){pointer-events:none}.play{position:relative;z-index:1}
+
+.contacts-view{padding:clamp(38px,4.5vw,76px) 1.9% clamp(75px,10vw,170px);--contact-art:url("art-2.png")}
+.contacts-art,.contacts-ground{background-image:var(--contact-art);background-repeat:no-repeat;position:absolute;z-index:-1;pointer-events:none}
+.contacts-art{top:0;right:0;width:58%;aspect-ratio:970/503;background-size:172.37% 187.08%;background-position:right top;mask-image:linear-gradient(to right,transparent,#000 15%),linear-gradient(to bottom,#000 87%,transparent);mask-composite:intersect}
+.contacts-ground{bottom:0;left:0;width:100%;height:10vw;background-size:100% auto;background-position:center bottom;mask-image:linear-gradient(transparent,#000 33%)}
+.contacts-intro,.contact-cards{position:relative}
+.contacts-intro h1{margin:16px 0 12px;font-size:clamp(42px,5vw,85px);line-height:1;letter-spacing:.01em;font-weight:850}
+.contacts-intro em{font-style:normal;color:#d095f8;text-shadow:0 0 25px #ac51e080}
+.contacts-tagline{margin:18px 0;letter-spacing:.37em;font-size:clamp(13px,1.4vw,24px)}
+.contacts-description{margin:0;max-width:35ch;padding-top:18px;border-top:1px solid #564163;font-size:clamp(16px,1.45vw,25px);line-height:1.46}
+.contact-cards{margin-top:clamp(34px,4.3vw,74px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,36px)}
+.contact-card{min-width:0;min-height:clamp(164px,14vw,236px);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:clamp(14px,1.5vw,27px);padding:clamp(16px,2.2vw,38px);border:1px solid #a173b7;border-radius:clamp(22px,2.6vw,44px);background:linear-gradient(145deg,#161220ed,#0c0b14f5 52%,#211732ed);box-shadow:inset 0 -9px 25px -18px #e4a0ff}
+.contact-card::before,.contact-card::after{content:"";position:absolute;z-index:-1;width:70%;height:45%;border-top:1px solid #d6a2ff;border-radius:50%;transform:rotate(-13deg);box-shadow:0 -7px 24px -6px #9e46e3;pointer-events:none}
+.contact-card::before{bottom:-34%;right:-2%}.contact-card::after{top:-34%;right:-24%;transform:rotate(28deg);box-shadow:0 7px 24px -6px #9e46e3}
+.contact-icon{flex:none;width:clamp(44px,8vw,135px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#39214b80,#17102088);box-shadow:inset 0 0 0 1px #67417c40}
+.contact-icon svg{width:48%;stroke:#f5e5ff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 0 7px #d67fff)}
+.contact-copy{min-width:0}.contact-copy h2{margin:0 0 8px;font-weight:450;font-size:clamp(14px,1.2vw,21px)}
+.contact-copy a,.contact-copy strong{display:block;width:fit-content;font-weight:740;font-size:clamp(15px,1.6vw,28px);overflow-wrap:anywhere}
+.contact-copy a + a{margin-top:5px}.contact-copy a:hover{text-decoration:underline}.contact-copy a span{color:#dab0f4;font-size:.8em}
+.contact-arrow{margin-left:auto;flex:none;width:clamp(36px,3.7vw,62px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #9564ae;border-radius:50%;font-size:clamp(21px,2vw,34px)}.telegram-card:hover .contact-arrow{background:#482358}
+@media(max-width:850px){.contact-icon{width:52px}.contacts-art{opacity:.75;width:70%}}
+@media(max-width:620px){.contacts-view{padding-inline:0}.contact-cards{grid-template-columns:1fr}.contact-card{min-height:118px}.contacts-art{top:54px;width:92%;opacity:.48}.contacts-ground{height:15vw}.contacts-tagline{letter-spacing:.22em}}
+</style></head>
+<body>
+<div class="scene" id="home">
+<header><a class="logo" href="#home" aria-label="AI Next Frame, главная"><span>AI</span><span class="brand-name">Next Frame</span></a><nav aria-label="Навигация"><a href="#home" aria-current="page">Главная</a><a href="#contacts">Контакты</a></nav></header>
+<main id="portfolio-view"><div class="ground-art" aria-hidden="true"><img src="art-1.png" alt=""></div><div class="hero-art" aria-hidden="true"><img src="art-1.png" alt=""></div><section class="hero" aria-labelledby="title"><div class="slashes" aria-hidden="true">//////</div><h1 class="headline" id="title"><em>AI</em> ПОРТФОЛИО</h1><p class="tagline">AI ВИДЕО + МОНТАЖ</p><div class="specialties">Рекламные ролики <b>•</b> Постпродакшн <b>•</b> Монтаж <b>•</b> Синематик <b aria-hidden="true">•</b></div></section>
+<section id="works" class="portfolio" aria-label="Работы"><div class="categories" id="categories" role="group" aria-label="Категории"></div><div><article class="card"><div class="details" aria-live="polite"><div class="counter" id="counter"></div><h2 id="project"></h2><p id="description" class="description"></p><div class="model-label" id="model-label">Использованные модели</div><div class="models" id="models"></div></div>
+<div class="media"><div class="stage" id="stage"><div class="poster"></div><video id="video" preload="metadata" playsinline hidden></video><img id="still" alt="" hidden><button class="round play" id="play" type="button">▶</button><span class="sample" id="sample"></span></div><button class="round skip prev" id="prev" type="button" aria-label="Предыдущая работа">←</button><button class="round skip next" id="next" type="button" aria-label="Следующая работа">→</button></div></article><div class="dots" id="dots" role="group" aria-label="Выбор работы"></div></div></section>
+</main><main id="contacts-view" class="contacts-view" hidden>
+<div class="contacts-art" aria-hidden="true"></div><div class="contacts-ground" aria-hidden="true"></div>
+<section class="contacts-intro" aria-labelledby="contacts-title"><div class="slashes" aria-hidden="true">//////</div><h1 id="contacts-title"><em>К</em>ОНТАКТЫ</h1><p class="contacts-tagline">СВЯЗЬ И СОТРУДНИЧЕСТВО</p><p class="contacts-description">Обсуждение проектов, коммерческих заказов и творческих идей.</p></section>
+<div class="contact-cards">
+<section class="contact-card" aria-labelledby="email-title"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="m4 8 12 10L28 8M4 24l8-7m16 7-8-7"/></svg></div><div class="contact-copy"><h2 id="email-title">E-mail</h2><a href="mailto:dmitry.aiworks@yandex.com">dmitry.aiworks@yandex.com <span aria-hidden="true">↗</span></a><a href="mailto:billyfoster634@gmail.com">billyfoster634@gmail.com <span aria-hidden="true">↗</span></a></div></section>
+<a class="contact-card telegram-card" href="https://t.me/negativeone0"><div class="contact-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 15 29 5l-5 23-9-7-4 4-2-8zm6 2L29 5 15 21"/></svg></div><div class="contact-copy"><h2>Telegram</h2><strong>@negativeone0</strong></div><span class="contact-arrow" aria-hidden="true">↗</span></a>
+</div></main></div>
+<script>
+const paths = [
+  '<path d="M3 9h18v12H3zM3 9l-1-5 18-3 1 5zM7 3l3 4m3-5 3 4m-6 7 5 3-5 3z"/>',
+  '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/>',
+  '<circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3zM17 3a4 4 0 0 1 0 8m1 3a5 5 0 0 1 4 5v2h-3"/>',
+  '<path d="m13 2-9 12h7l-2 8L21 9h-8l2-7z"/>',
+  '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 8 6 4-6 4zM6 4v16m12-16v16"/>',
+  '<path d="m12 2 10 6-10 6L2 8zm10 11-10 6L2 13m20 5-10 6L2 18"/>'
+];
+// Each work can supply video, image, poster, title, description and models.
+const repository = location.pathname.split('/').filter(Boolean)[0] || 'ai-next-frame';
+const owner = location.hostname.split('.')[0];
+const releaseBase = 'https://github.com/' + owner + '/' + repository + '/releases/download/media-v1/';
+const categories = [
+  {label:'AI Cinematic видео', title:'AI Cinematic Video', works:[
+    {description:'Slow Motion', models:['Seedance 2.5','Nano Banana Pro'], video: releaseBase + 'cinematic-slow-motion.mp4'},
+    {description:'CGI Style', models:['Seedance 2.5','GPT Image','Kling'], video: releaseBase + 'cinematic-cgi-style.mp4'}
+  ]},
+  {label:'AI Рекламные ролики', title:'AI Advertising', works:[
+    {description:'Liquid Motion', video: releaseBase + 'advertising-liquid-motion.mp4', models:["Wan 3.0","Nano Banana Pro"]},
+    {description:'Fashion', video: releaseBase + 'advertising-fashion-1.mp4', models:["Seedance 2.5","Nano Banana Pro"]},
+    {description:'Fashion', video: releaseBase + 'advertising-fashion-2.mp4', models:["Kling","Seedance 2.5","Nano Banana Pro"]},
+    {description:'Product Transformation', video: releaseBase + 'advertising-product-transformation.mp4', models:["Seedance 2.5","GPT Image"]}
+  ]},
+  {label:'Дипфейки | Аватары', title:'AI Avatar', works:[
+    {description:'Deepfake', video: releaseBase + 'avatars-avatar-1.mp4', models:["Synclabs","ElevenLabs"]},
+    {description:'Deepfake', video: releaseBase + 'avatars-avatar-2.mp4', models:["Synclabs","ElevenLabs"]},
+    {description:'Deepfake', video: releaseBase + 'avatars-avatar-3.mp4', models:["HeyGen","ElevenLabs"]},
+    {description:'Deepfake', video: releaseBase + 'avatars-avatar-4.mp4', models:["Synclabs","ElevenLabs"]}
+  ]},
+  {label:'Креативы (Нутра | Финансы)', title:'Creative', modelLabel:'Используемые модели и ПО', works:[
+    {description:'Nutra', video: releaseBase + 'creative-nutra-1.mp4', models:["Wan 3.0","ElevenLabs","Seedance 2.0","CapCut","After Effects"]},
+    {description:'Nutra', video: releaseBase + 'creative-nutra-2.mp4', models:["Wan 3.0","Synclabs","ElevenLabs","CapCut","After Effects"]},
+    {description:'Finance', video: releaseBase + 'creative-finance.mp4', models:["After Effects","HeyGen","Seedance 2.5","ElevenLabs"]},
+    {description:'Nutra', video: releaseBase + 'creative-nutra-3.mov', models:["HeyGen","Canva","ElevenLabs","Wan 3.0"]}
+  ]},
+  {label:'Мультсериалы | Сериалы', title:'Animated Series | Series', modelLabel:'Используемые модели и ПО', works:[
+    {video: releaseBase + 'series-series-1.mp4', models:["GPT Image","Grok"]},
+    {video: releaseBase + 'series-series-2.mp4', models:["ElevenLabs","Seedance 2.5","CapCut"]},
+    {video: releaseBase + 'series-series-3.mp4', models:["GPT Image","Grok"]}
+  ]},
+  {label:'Монтаж | Reels', title:'Монтаж', modelLabel:'Используемые модели и ПО', works:[
+    {description:'Монтаж Reels', video: releaseBase + 'reels-reel-1.mp4', models:["CapCut","After Effects"]},
+    {description:'Монтаж Reels', video: releaseBase + 'reels-reel-2.mp4', models:["CapCut","After Effects"]},
+    {description:'Монтаж Reels', video: releaseBase + 'reels-reel-3.mp4', models:["HeyGen","CapCut"]},
+    {description:'Монтаж Reels', video: releaseBase + 'reels-reel-4.mp4', models:["HeyGen","After Effects"]}
+  ]}
+];
+const byId = id => document.getElementById(id);
+const stage = byId('stage'), play = byId('play'), video = byId('video'), still = byId('still'), dots = byId('dots');
+let categoryIndex = 0, workIndex = 0;
+const buttons = categories.map((category,index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'category';
+  button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[index]+'</svg>';
+  button.append(category.label);
+  button.onclick = () => { if (categoryIndex !== index) { categoryIndex=index; workIndex=0; render(); } };
+  byId('categories').append(button);
+  return button;
+});
+function setMotion(active){
+  stage.dataset.motion = active;
+  play.textContent = active ? 'Ⅱ' : '▶';
+  play.setAttribute('aria-label',active ? 'Приостановить демо' : 'Запустить демо');
+  play.setAttribute('aria-pressed',String(active));
+}
+function render(){
+  const category = categories[categoryIndex], work = category.works[workIndex];
+  buttons.forEach((button,index)=>button.setAttribute('aria-pressed',String(index===categoryIndex)));
+  byId('counter').textContent = [workIndex+1,category.works.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+  byId('project').textContent = work.title || category.title;
+  byId('description').textContent = work.description || category.description || '';
+  byId('models').replaceChildren(...(work.models || []).map(name=>{const chip=document.createElement('span');chip.textContent=name;return chip;}));
+  byId('model-label').textContent = category.modelLabel || 'Использованные модели';
+  byId('model-label').hidden = !work.models?.length;
+  stage.dataset.frame = String((workIndex+categoryIndex)%3);
+  stage.classList.toggle('portrait',Boolean(category.portrait));
+  video.pause(); video.controls=false; video.hidden=true; video.removeAttribute('poster');
+  if(work.video){video.src=work.video; if(work.poster)video.poster=work.poster;}
+  else {video.removeAttribute('src'); video.load();}
+  still.hidden = !work.image;
+  if(work.image){still.src=work.image;still.alt=work.title || category.title;}
+  document.querySelector('.poster').style.backgroundImage = work.poster ? 'url('+JSON.stringify(work.poster)+')' : '';
+  setMotion(false);
+  play.hidden = category.still || Boolean(work.image);
+  if(work.video){play.setAttribute('aria-label','Воспроизвести видео');play.removeAttribute('aria-pressed');}
+  byId('sample').textContent = work.video || work.image ? '' : category.still ? 'Демо-изображение' : 'Демо · видео ещё не добавлено';
+  byId('sample').hidden = !byId('sample').textContent;
+  byId('prev').hidden = workIndex===0;
+  byId('next').hidden = workIndex===category.works.length-1;
+  dots.hidden = category.works.length<2;
+  dots.replaceChildren(...category.works.map((item,index)=>{
+    const dot=document.createElement('button');
+    dot.type='button';dot.className='dot';dot.setAttribute('aria-label','Работа '+(index+1));
+    if(index===workIndex)dot.setAttribute('aria-current','true');
+    dot.onclick=()=>{workIndex=index;render();dots.children[index].focus();};return dot;
+  }));
+}
+function step(direction){
+  workIndex += direction;
+  render();
+  byId(direction>0?'next':'prev').hidden ? dots.children[workIndex].focus() : byId(direction>0?'next':'prev').focus();
+}
+byId('prev').onclick=()=>step(-1);
+byId('next').onclick=()=>step(1);
+play.onclick=()=>{
+  const work=categories[categoryIndex].works[workIndex];
+  if(!work.video){setMotion(stage.dataset.motion!=='true');return;}
+  if(work.poster)video.poster=work.poster;
+  if(video.getAttribute('src')!==work.video)video.src=work.video;
+  video.muted=false;video.controls=true;video.hidden=false;play.hidden=true;video.focus();
+  video.play().catch(()=>{byId('sample').textContent='Нажмите воспроизведение в плеере';byId('sample').hidden=false;});
+};
+video.addEventListener('loadeddata',()=>{if(categories[categoryIndex].works[workIndex].video)video.hidden=false;});
+video.addEventListener('playing',()=>{byId('sample').hidden=true;});
+video.addEventListener('error',()=>{if(video.getAttribute('src')){video.hidden=true;play.hidden=false;byId('sample').textContent='Видео не загрузилось';byId('sample').hidden=false;}});
+const nav = document.querySelectorAll('nav a');
+function updateNav(){
+  const contactsOpen = location.hash === '#contacts';
+  byId('portfolio-view').hidden = contactsOpen;
+  byId('contacts-view').hidden = !contactsOpen;
+  nav.forEach(link => {
+    if (link.hash === (contactsOpen ? '#contacts' : '#home')) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  if (contactsOpen || location.hash === '#home') window.scrollTo(0,0);
+}
+addEventListener('hashchange',updateNav);updateNav();render();
+</script></body></html>
