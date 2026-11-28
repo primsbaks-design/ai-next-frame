@@ -53,13 +53,14 @@ header,.hero,.portfolio{position:relative}
 .contact-arrow{margin-left:auto;flex:none;width:clamp(36px,3.7vw,62px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #9564ae;border-radius:50%;font-size:clamp(21px,2vw,34px)}.telegram-card:hover .contact-arrow{background:#482358}
 @media(max-width:850px){.contact-icon{width:52px}.contacts-art{opacity:.75;width:70%}}
 @media(max-width:620px){.contacts-view{padding-inline:0}.contact-cards{grid-template-columns:1fr}.contact-card{min-height:118px}.contacts-art{top:54px;width:92%;opacity:.48}.contacts-ground{height:15vw}.contacts-tagline{letter-spacing:.22em}}
+.stage[data-video=true] .poster{display:none}.stage[data-video=true]{background:radial-gradient(ellipse,#38254a,#110e18 75%)}.media-fallback{display:block;margin:8px 0 0;color:#ead3ff;text-decoration:underline;font-size:14px}
 </style></head>
 <body>
 <div class="scene" id="home">
 <header><a class="logo" href="#home" aria-label="AI Next Frame, главная"><span>AI</span><span class="brand-name">Next Frame</span></a><nav aria-label="Навигация"><a href="#home" aria-current="page">Главная</a><a href="#contacts">Контакты</a></nav></header>
 <main id="portfolio-view"><div class="ground-art" aria-hidden="true"><img src="art-1.png" alt=""></div><div class="hero-art" aria-hidden="true"><img src="art-1.png" alt=""></div><section class="hero" aria-labelledby="title"><div class="slashes" aria-hidden="true">//////</div><h1 class="headline" id="title"><em>AI</em> ПОРТФОЛИО</h1><p class="tagline">AI ВИДЕО + МОНТАЖ</p><div class="specialties">Рекламные ролики <b>•</b> Постпродакшн <b>•</b> Монтаж <b>•</b> Синематик <b aria-hidden="true">•</b></div></section>
 <section id="works" class="portfolio" aria-label="Работы"><div class="categories" id="categories" role="group" aria-label="Категории"></div><div><article class="card"><div class="details" aria-live="polite"><div class="counter" id="counter"></div><h2 id="project"></h2><p id="description" class="description"></p><div class="model-label" id="model-label">Использованные модели</div><div class="models" id="models"></div></div>
-<div class="media"><div class="stage" id="stage"><div class="poster"></div><video id="video" preload="metadata" playsinline hidden></video><img id="still" alt="" hidden><button class="round play" id="play" type="button">▶</button><span class="sample" id="sample"></span></div><button class="round skip prev" id="prev" type="button" aria-label="Предыдущая работа">←</button><button class="round skip next" id="next" type="button" aria-label="Следующая работа">→</button></div></article><div class="dots" id="dots" role="group" aria-label="Выбор работы"></div></div></section>
+<div class="media"><div class="stage" id="stage"><div class="poster"></div><video id="video" preload="metadata" playsinline webkit-playsinline hidden></video><img id="still" alt="" hidden><button class="round play" id="play" type="button">▶</button><span class="sample" id="sample"></span></div><a id="media-fallback" class="media-fallback" target="_blank" rel="noopener" hidden>Открыть видео отдельно</a><button class="round skip prev" id="prev" type="button" aria-label="Предыдущая работа">←</button><button class="round skip next" id="next" type="button" aria-label="Следующая работа">→</button></div></article><div class="dots" id="dots" role="group" aria-label="Выбор работы"></div></div></section>
 </main><main id="contacts-view" class="contacts-view" hidden>
 <div class="contacts-art" aria-hidden="true"></div><div class="contacts-ground" aria-hidden="true"></div>
 <section class="contacts-intro" aria-labelledby="contacts-title"><div class="slashes" aria-hidden="true">//////</div><h1 id="contacts-title"><em>К</em>ОНТАКТЫ</h1><p class="contacts-tagline">СВЯЗЬ И СОТРУДНИЧЕСТВО</p><p class="contacts-description">Обсуждение проектов, коммерческих заказов и творческих идей.</p></section>
@@ -145,8 +146,10 @@ function render(){
   byId('model-label').hidden = !work.models?.length;
   stage.dataset.frame = String((workIndex+categoryIndex)%3);
   stage.classList.toggle('portrait',Boolean(category.portrait));
-  video.pause(); video.controls=false; video.hidden=true; video.removeAttribute('poster');
-  if(work.video){video.src=work.video; if(work.poster)video.poster=work.poster;}
+  video.pause(); video.controls=false; video.hidden=!work.video; video.removeAttribute('poster');
+  stage.dataset.video=Boolean(work.video);
+  byId('media-fallback').hidden=true;
+  if(work.video){video.src=work.video+'#t=0.1'; if(work.poster)video.poster=work.poster;}
   else {video.removeAttribute('src'); video.load();}
   still.hidden = !work.image;
   if(work.image){still.src=work.image;still.alt=work.title || category.title;}
@@ -176,14 +179,28 @@ byId('next').onclick=()=>step(1);
 play.onclick=()=>{
   const work=categories[categoryIndex].works[workIndex];
   if(!work.video){setMotion(stage.dataset.motion!=='true');return;}
-  if(work.poster)video.poster=work.poster;
-  if(video.getAttribute('src')!==work.video)video.src=work.video;
-  video.muted=false;video.controls=true;video.hidden=false;play.hidden=true;video.focus();
-  video.play().catch(()=>{byId('sample').textContent='Нажмите воспроизведение в плеере';byId('sample').hidden=false;});
+  if(video.error)video.load();
+  video.hidden=false;
+  video.muted=false;
+  play.hidden=true;
+  const attempt=video.play();
+  video.controls=true;
+  if(attempt)attempt.catch(error=>{
+    if(categories[categoryIndex].works[workIndex]!==work || error.name==='AbortError')return;
+    if(error.name==='NotAllowedError'){video.focus();return;}
+    showVideoFallback(work);
+  });
 };
-video.addEventListener('loadeddata',()=>{if(categories[categoryIndex].works[workIndex].video)video.hidden=false;});
-video.addEventListener('playing',()=>{byId('sample').hidden=true;});
-video.addEventListener('error',()=>{if(video.getAttribute('src')){video.hidden=true;play.hidden=false;byId('sample').textContent='Видео не загрузилось';byId('sample').hidden=false;}});
+function showVideoFallback(work){
+  const link=byId('media-fallback');
+  link.href=work.video;
+  link.hidden=false;
+}
+video.addEventListener('playing',()=>{play.hidden=true;byId('media-fallback').hidden=true;});
+video.addEventListener('error',()=>{
+  const work=categories[categoryIndex].works[workIndex];
+  if(work.video)showVideoFallback(work);
+});
 const nav = document.querySelectorAll('nav a');
 function updateNav(){
   const contactsOpen = location.hash === '#contacts';
