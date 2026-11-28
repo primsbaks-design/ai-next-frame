@@ -1,0 +1,57 @@
+name: Publish portfolio with compatible video
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: web-media
+          key: portfolio-web-media-v1
+      - name: Prepare browser-compatible video and posters
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p web-media
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          mapfile -t videos < <(grep -oE "releaseBase \+ '[^']+\.(mp4|mov)'" index.html | cut -d "'" -f2 | sort -u)
+          test "${#videos[@]}" -eq 21
+          for file in "${videos[@]}"; do
+            stem="${file%.*}"
+            if [ ! -s "web-media/$stem.mp4" ] || [ ! -s "web-media/$stem.jpg" ]; then
+              echo "Preparing $file"
+              curl --fail --location --retry 3 --silent --show-error "https://github.com/$GITHUB_REPOSITORY/releases/download/media-v1/$file" -o source-video
+              ffmpeg -hide_banner -loglevel error -y -i source-video -map 0:v:0 -map '0:a:0?' -vf "scale='min(1080,iw)':'min(1080,ih)':force_original_aspect_ratio=decrease:force_divisible_by=2" -c:v libx264 -profile:v high -pix_fmt yuv420p -preset fast -crf 19 -maxrate 2800k -bufsize 5600k -c:a aac -b:a 128k -movflags +faststart "web-media/$stem.mp4"
+              ffmpeg -hide_banner -loglevel error -y -ss 0.2 -i "web-media/$stem.mp4" -frames:v 1 -vf "scale='min(900,iw)':-2" -q:v 3 "web-media/$stem.jpg"
+              rm source-video
+            fi
+            test -s "web-media/$stem.mp4"
+            test -s "web-media/$stem.jpg"
+          done
+          mkdir public
+          cp index.html art-1.png art-2.png public/
+          cp -r web-media public/
+          test "$(du -sb public | cut -f1)" -lt 1000000000
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
